@@ -20,6 +20,8 @@ public class TestApplicationFactory(string psqlConnectionString, string rabbitMq
             {
                 ["ConnectionStrings:Postgres"] = psqlConnectionString,
                 ["connectionStrings:Rabbit"] = rabbitMqConnectionString,
+                ["ObjectStorage:AccessKey"] = "integration-test-access-key",
+                ["ObjectStorage:SecretKey"] = "integration-test-secret-key",
             });
         });
 

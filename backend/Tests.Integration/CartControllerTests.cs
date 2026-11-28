@@ -31,6 +31,8 @@ public sealed class CartControllerTests(IntegrationTestFixture fixture) : Integr
             context,
             "Test product",
             "Test description",
+            "",
+            [],
             10,
             10,
             ProductCategory.Unknown,

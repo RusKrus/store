@@ -28,6 +28,9 @@ public class ProductController(
     UpdateProductHandler updateProductHandler,
     GetCategoriesHandler getCategoriesHandler) : ControllerBase
 {
+    private const long MaxImageBytes = 5 * 1024 * 1024; // 5MB
+
+
     /// <summary>
     ///     Returns all available products in store, paginated
     /// </summary>

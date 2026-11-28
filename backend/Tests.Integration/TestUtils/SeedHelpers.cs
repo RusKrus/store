@@ -32,16 +32,30 @@ public static class SeedHelpers
     public static async Task CreateProductAsync(StoreContext context, MockData.AddProductData productToAdd)
     {
         Product product;
-        if (productToAdd.Id is not null) product = new Product(
-            productToAdd.Name, 
-            productToAdd.Description, 
-            productToAdd.Price, 
-            productToAdd.Quantity, 
-            productToAdd.Category)
+        if (productToAdd.Id is not null)
         {
-            Id = productToAdd.Id.Value
-        };
-        else product = new Product(productToAdd.Name, productToAdd.Description, productToAdd.Price, productToAdd.Quantity, productToAdd.Category);
+            product = new Product(
+                name: productToAdd.Name,
+                description: productToAdd.Description,
+                details: productToAdd.Details,
+                price: productToAdd.Price,
+                quantity: productToAdd.Quantity,
+                category: productToAdd.Category,
+                specs: productToAdd.Specs)
+            {
+                Id = productToAdd.Id.Value
+            };
+        }
+        else {
+            product = new Product(
+                name: productToAdd.Name,
+                description: productToAdd.Description,
+                details: productToAdd.Details,
+                price: productToAdd.Price,
+                quantity: productToAdd.Quantity,
+                category: productToAdd.Category,
+                specs: productToAdd.Specs);
+        }
         
         await context.Products.AddAsync(product);
     }
@@ -50,6 +64,8 @@ public static class SeedHelpers
         StoreContext context,
         string name,
         string description,
+        string details,
+        ProductSpecGroup[] specs,
         decimal price,
         int quantity,
         ProductCategory category,
@@ -58,8 +74,22 @@ public static class SeedHelpers
 
         Product product;
 
-        if (id is not null) product = new Product(name, description, price, quantity, category) { Id = id.Value };
-        else product = new Product(name, description, price, quantity, category);
+        if (id is not null) product = new Product(
+            name,
+            description,
+            details,
+            specs,
+            price,
+            quantity,
+            category) { Id = id.Value };
+        else product = new Product(
+            name,
+            description,
+            details,
+            specs,
+            price,
+            quantity,
+            category);
         
         await context.Products.AddAsync(product);
     }
