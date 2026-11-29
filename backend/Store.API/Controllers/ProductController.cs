@@ -12,6 +12,7 @@ using Store.API.Contracts.Response.Product;
 using Store.API.Extensions;
 using Store.Application.Requests.Commands.Product;
 using Store.Application.Requests.Handlers.Product;
+using Store.Application.Requests.Queries.Product;
 using Store.Domain.Enums;
 using Store.Infrastructure.ObjectStorage;
 
@@ -30,7 +31,8 @@ public class ProductController(
     CreateProductHandler createProductRequestHandler,
     UpdateProductHandler updateProductHandler,
     GetCategoriesHandler getCategoriesHandler,
-    AddProductImagesCommandHandler addProductImagesCommandHandler) : ControllerBase
+    AddProductImagesCommandHandler addProductImagesCommandHandler,
+    GetProductImageQueryHandler getProductImageRequestHandler) : ControllerBase
 {
     /// <summary>
     ///     Returns all available products in store, paginated
@@ -126,12 +128,26 @@ public class ProductController(
         return response;
     }
 
+    /// <summary>
+    ///
+    /// </summary>
+    /// <param name="showAll"></param>
+    /// <param name="ct"></param>
+    /// <returns></returns>
     [HttpGet("categories")]
     public async Task<ActionResult<List<ProductCategory>>> GetProductCategories([FromQuery] bool? showAll, CancellationToken ct)
     {
         return await getCategoriesHandler.Handle(showAll, ct);
     }
 
+    /// <summary>
+    ///
+    /// </summary>
+    /// <param name="id"></param>
+    /// <param name="images"></param>
+    /// <param name="options"></param>
+    /// <param name="ct"></param>
+    /// <returns></returns>
     [Authorize(Roles = $"{nameof(UserRole.Admin)},{nameof(UserRole.SuperAdmin)}")]
     [HttpPut("{id:int}/images")]
     [Consumes("multipart/form-data")]
@@ -165,4 +181,18 @@ public class ProductController(
         return Ok();
     }
 
+    [HttpGet("image/{imageKey}")]
+    [ResponseCache(NoStore = true)]
+    public async Task<ActionResult> GetProductImage(
+        [FromRoute] string imageKey,
+        [FromServices] IOptions<ObjectStorageOptions> options,
+        CancellationToken ct)
+    {
+        var query = new GetProductImageRequest(imageKey, options.Value.ProductBucket);
+        var image = await getProductImageRequestHandler.HandleAsync(query, ct);
+        if (image is null) return NotFound();
+
+        Response.RegisterForDispose(image.StreamOwner);
+        return File(image.ImageStream, image.ContentType);
+    }
 }

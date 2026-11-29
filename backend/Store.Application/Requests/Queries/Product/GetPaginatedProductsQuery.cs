@@ -1,5 +1,5 @@
 using Application.Common.PaginationOptions;
 
-namespace Application.Commands;
+namespace Store.Application.Requests.Queries.Product;
 
 public record GetPaginatedProductsQuery(PaginationOptions options, string? searchString);
