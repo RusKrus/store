@@ -37,7 +37,6 @@ public static class SeedHelpers
             product = new Product(
                 name: productToAdd.Name,
                 description: productToAdd.Description,
-                details: productToAdd.Details,
                 price: productToAdd.Price,
                 quantity: productToAdd.Quantity,
                 category: productToAdd.Category,
@@ -50,7 +49,6 @@ public static class SeedHelpers
             product = new Product(
                 name: productToAdd.Name,
                 description: productToAdd.Description,
-                details: productToAdd.Details,
                 price: productToAdd.Price,
                 quantity: productToAdd.Quantity,
                 category: productToAdd.Category,
@@ -64,7 +62,6 @@ public static class SeedHelpers
         StoreContext context,
         string name,
         string description,
-        string details,
         ProductSpecGroup[] specs,
         decimal price,
         int quantity,
@@ -77,7 +74,6 @@ public static class SeedHelpers
         if (id is not null) product = new Product(
             name,
             description,
-            details,
             specs,
             price,
             quantity,
@@ -85,7 +81,6 @@ public static class SeedHelpers
         else product = new Product(
             name,
             description,
-            details,
             specs,
             price,
             quantity,

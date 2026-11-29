@@ -7,6 +7,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Store.Application.Interfaces;
 using Store.Application.Interfaces.CartCookiesService;
+using Store.Application.Interfaces.FileStorage;
 using Store.Application.Interfaces.RabbitMq;
 using Store.Application.Interfaces.Repositories;
 using Store.Infrastructure.Auth;
@@ -117,6 +118,8 @@ public static class DependencyInjection
                     RequestChecksumCalculation = RequestChecksumCalculation.WHEN_REQUIRED
                 });
         });
+
+        services.AddSingleton<IFileStorage, RustFSS3>();
 
         return services;
     }

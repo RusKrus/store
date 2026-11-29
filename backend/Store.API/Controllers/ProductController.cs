@@ -1,8 +1,10 @@
+using Amazon.S3;
 using Application.Commands;
 using Application.Handlers;
 using AutoMapper;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Options;
 using Store.API.Contracts.Requests.Common;
 using Store.API.Contracts.Requests.Product;
 using Store.API.Contracts.Response;
@@ -11,6 +13,7 @@ using Store.API.Extensions;
 using Store.Application.Requests.Commands.Product;
 using Store.Application.Requests.Handlers.Product;
 using Store.Domain.Enums;
+using Store.Infrastructure.ObjectStorage;
 
 namespace Store.Api.Controllers;
 
@@ -26,11 +29,9 @@ public class ProductController(
     DeleteProductHandler deleteProductHandler,
     CreateProductHandler createProductRequestHandler,
     UpdateProductHandler updateProductHandler,
-    GetCategoriesHandler getCategoriesHandler) : ControllerBase
+    GetCategoriesHandler getCategoriesHandler,
+    AddProductImagesCommandHandler addProductImagesCommandHandler) : ControllerBase
 {
-    private const long MaxImageBytes = 5 * 1024 * 1024; // 5MB
-
-
     /// <summary>
     ///     Returns all available products in store, paginated
     /// </summary>
@@ -116,7 +117,6 @@ public class ProductController(
             newProductData.Name,
             newProductData.Description,
             newProductData.Specs,
-            newProductData.Details,
             newProductData.Price,
             newProductData.Quantity,
             newProductData.Category
@@ -131,4 +131,38 @@ public class ProductController(
     {
         return await getCategoriesHandler.Handle(showAll, ct);
     }
+
+    [Authorize(Roles = $"{nameof(UserRole.Admin)},{nameof(UserRole.SuperAdmin)}")]
+    [HttpPut("{id:int}/images")]
+    [Consumes("multipart/form-data")]
+    public async Task<ActionResult> UploadProductImages(
+        [FromRoute] int id,
+        [FromForm] List<IFormFile> images,
+        [FromServices] IOptions<ObjectStorageOptions> options,
+        CancellationToken ct
+    )
+    {
+        var uploadedFilesStreams = new List<ImageStreamData>();
+        try
+        {
+            foreach (var image in images)
+            {
+                uploadedFilesStreams.Add(new ImageStreamData(
+                    image.OpenReadStream(),
+                    image.Length));
+            }
+
+            var command = new AddProductImagesCommand(uploadedFilesStreams, id, options.Value.ProductBucket);
+            await addProductImagesCommandHandler.HandleAsync(command, ct);
+        }
+        finally
+        {
+            foreach (var imageStreamData in uploadedFilesStreams)
+            {
+                await imageStreamData.ImageStream.DisposeAsync();
+            }
+        }
+        return Ok();
+    }
+
 }

@@ -28,14 +28,14 @@ public class AutoMapperProfileConfiguration : Profile
   {
     CreateMap<CreateProductRequest, CreateProductCommand>();
     CreateMap<Product, ProductResponse>()
-      .ForMember(destination => destination.Images, opt => opt.MapFrom(product =>
+      .ForCtorParam("Images", opt => opt.MapFrom(product =>
         product.Images
           .Select(imageDescription => new ImageResponse(
             imageDescription.Id,
             $"api/product/{imageDescription.Id}/image",
             imageDescription.Description))))
-      .ForMember(destination => destination.Specs, opt => opt.MapFrom(product => 
-        product.Specs.Select(specs =>  JsonSerializer.Deserialize<ProductSpecGroup>(specs))));
+      .ForCtorParam("Specs", opt => opt.MapFrom(product =>
+        JsonSerializer.Deserialize<ProductSpecGroup[]>(product.Specs)));
     CreateMap<UpdateProductCommand, UpdateProductRequest>();
 
     CreateMap(typeof(PaginationResult<>), typeof (PaginationResponse<>));

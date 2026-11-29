@@ -4,11 +4,10 @@ public class ImageDescription
 {
     private ImageDescription() {}
 
-    public ImageDescription(string imageKey, string description = "")
+    public ImageDescription(string imageKey)
     {
         Guid = new Guid();
         ImageKey = imageKey;
-        Description = description;
     }
 
 

@@ -24,8 +24,7 @@ public class UpdateProductHandler (IProductRepository repository, IUnitOfWork un
         }
         product.Update(
             request.Name, 
-            request.Description, 
-            request.Details,
+            request.Description,
             request.Specs,
             request.Price, 
             request.Quantity,

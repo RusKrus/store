@@ -23,7 +23,6 @@ public sealed class ProductControllerTests(IntegrationTestFixture fixture) : Int
         quantity: 25,
         category: ProductCategory.Peripherals,
         null,
-        null,
         id: 1
     );
 
@@ -33,7 +32,6 @@ public sealed class ProductControllerTests(IntegrationTestFixture fixture) : Int
         price: 89.50m,
         quantity: 18,
         category: ProductCategory.Peripherals,
-        null,
         null,
         id: 2
     );
@@ -45,7 +43,6 @@ public sealed class ProductControllerTests(IntegrationTestFixture fixture) : Int
         quantity: 12,
         category: ProductCategory.Monitors,
         null,
-        null,
         id: 3
     );
 
@@ -55,7 +52,6 @@ public sealed class ProductControllerTests(IntegrationTestFixture fixture) : Int
         price: 44.99m,
         quantity: 40,
         category: ProductCategory.ComputerComponents,
-        null,
         null,
         id: 4
     );

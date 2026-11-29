@@ -8,7 +8,6 @@ public record UpdateProductCommand (
     string Name, 
     string Description, 
     ProductSpecGroup[] Specs,
-    string Details,
     decimal Price, 
     int Quantity, 
     ProductCategory Category);

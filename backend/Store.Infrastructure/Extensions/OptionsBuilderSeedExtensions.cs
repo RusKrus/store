@@ -15,7 +15,6 @@ public static class OptionsBuilderSeedExtensions
           await context.Set<Product>().AddRangeAsync(
               new Product(
                   "Gaming Mouse",
-                  "Ergonomic wireless gaming mouse with adjustable DPI.",
                   """
                   This wireless mouse is shaped to support the hand during long sessions at a desk.
                   Adjustable DPI lets you switch between slower pointer movement for precise aiming
@@ -29,7 +28,6 @@ public static class OptionsBuilderSeedExtensions
 
               new Product(
                   "Mechanical Keyboard",
-                  "Compact mechanical keyboard with RGB backlight.",
                   """
                   The compact layout leaves extra room for a mouse on a small desk while keeping the
                   main typing keys within easy reach. Mechanical switches provide a distinct response
@@ -43,7 +41,6 @@ public static class OptionsBuilderSeedExtensions
 
               new Product(
                   "27 Inch Monitor",
-                  "27-inch IPS monitor with 1440p resolution.",
                   """
                   This 27-inch display gives you room to keep documents or browser windows side by side.
                   Its 1440p resolution keeps text and interface details sharp, while the IPS panel helps
@@ -57,7 +54,6 @@ public static class OptionsBuilderSeedExtensions
 
               new Product(
                   "USB C Hub",
-                  "Seven-port USB-C hub with HDMI and power delivery.",
                   """
                   This seven-port hub brings several desktop connections together through one USB-C port.
                   Use HDMI to connect an external display and power delivery to charge a compatible
@@ -71,7 +67,6 @@ public static class OptionsBuilderSeedExtensions
 
               new Product(
                   "Laptop Stand",
-                  "Aluminum adjustable stand for laptops up to 17 inches.",
                   """
                   This adjustable aluminum stand raises a laptop screen to a more comfortable viewing
                   position at a desk. It supports laptops up to 17 inches and can be paired with an
@@ -85,7 +80,6 @@ public static class OptionsBuilderSeedExtensions
 
               new Product(
                   "Noise Cancelling Headphones",
-                  "Over-ear Bluetooth headphones with active noise cancellation.",
                   """
                   These over-ear headphones connect over Bluetooth and use active noise cancellation to
                   reduce steady background sounds such as a fan or the hum of public transport. The cups
@@ -99,7 +93,6 @@ public static class OptionsBuilderSeedExtensions
 
               new Product(
                   "Webcam Full HD",
-                  "1080p webcam with stereo microphone and privacy shutter.",
                   """
                   This webcam captures Full HD video for meetings, lessons, or calls from a computer.
                   Its built-in stereo microphone can pick up your voice without a separate microphone.
@@ -113,7 +106,6 @@ public static class OptionsBuilderSeedExtensions
 
               new Product(
                   "Portable SSD 1TB",
-                  "High-speed external SSD with USB 3.2 support.",
                   """
                   This portable solid-state drive provides 1 TB of external storage for project files,
                   backups, or a media library. It connects over USB 3.2 and can be moved between compatible
@@ -127,7 +119,6 @@ public static class OptionsBuilderSeedExtensions
 
               new Product(
                   "Smartphone Charger",
-                  "Fast 45W wall charger with dual USB-C ports.",
                   """
                   This wall charger has two USB-C ports for connecting a phone and a second compatible
                   device from the same outlet. It is rated at 45 W. The power each device receives depends
@@ -141,7 +132,6 @@ public static class OptionsBuilderSeedExtensions
 
               new Product(
                   "Office Chair",
-                  "Mesh ergonomic office chair with lumbar support.",
                   """
                   This office chair has a mesh backrest that allows air to circulate while you sit at
                   a desk. Lumbar support helps maintain contact with the lower back during computer work,

@@ -25,13 +25,11 @@ public static class MockData
         int quantity,
         ProductCategory category,
         ProductSpecGroup[]? specs,
-        string? details,
         int? id)
     {
         public int? Id { get; private set; } = id;
         public string Name { get; private set; } = name;
         public string Description { get; private set; } = description;
-        public string Details { get; private set; } = details ?? "";
         public ProductSpecGroup[] Specs { get; private set; } = specs ?? [];
         public decimal Price { get; private set; } = price;
         public int Quantity { get; private set; } = quantity;

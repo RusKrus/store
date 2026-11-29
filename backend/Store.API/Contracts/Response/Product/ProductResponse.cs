@@ -8,7 +8,6 @@ public record ProductResponse(
     int Id,
     string Name,
     string Description,
-    string Details,
     ProductSpecGroup[] Specs,
     decimal Price,
     int Quantity,

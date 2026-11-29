@@ -13,8 +13,6 @@ public record CreateProductRequest
 
     [Required] [Length(1, 200)] public string Description { get; init; } = "";
 
-    [Required] [Length(200, 1000)] public string Details { get; init; } = "";
-
     [Required] public ProductSpecGroup[] Specs { get; init; } = [];
 
     [Required]

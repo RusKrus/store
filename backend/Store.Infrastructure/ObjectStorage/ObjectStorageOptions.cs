@@ -8,7 +8,7 @@ public sealed class ObjectStorageOptions
 
     [Required] public string Endpoint { get; init; } = "";
     [Required] public string Region { get; init; } = "";
-    [Required] public string Bucket { get; init; } = "";
+    [Required] public string ProductBucket { get; init; } = "";
     [Required] public string AccessKey { get; init; } = "";
     [Required] public string SecretKey { get; init; } = "";
 }

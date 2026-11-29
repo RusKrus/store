@@ -16,8 +16,7 @@ public class CreateProductHandler(IProductRepository productRepository, IUnitOfW
 
         var product = new Domain.Models.Product(
             request.Name, 
-            request.Description, 
-            request.Details,
+            request.Description,
             request.Specs,
             request.Price, 
             request.Quantity,
