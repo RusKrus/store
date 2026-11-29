@@ -288,6 +288,12 @@ public sealed class ProductControllerTests(IntegrationTestFixture fixture) : Int
         content.Count.Should().Be(existingCategories.Count);
     }
 
+    [Fact]
+    public async Task GetProductImage_AddsAndRetrievesImage()
+    {
+
+    }
+
     private bool ValidateProductResponse(ProductResponse gainedProduct, MockData.AddProductData initialItem)
     {
         return gainedProduct.Category == initialItem.Category && 

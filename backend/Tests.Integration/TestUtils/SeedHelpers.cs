@@ -7,6 +7,8 @@ namespace Tests.Integration.TestUtils;
 
 public static class SeedHelpers
 {
+    public static readonly byte[] MockImage = Convert.FromBase64String(
+        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC");
     public static async Task<User> AddUserAsync(StoreContext context, MockData.AddUserData data)
     {
         var hashedPassword = BCrypt.Net.BCrypt.HashPassword(data.Password);

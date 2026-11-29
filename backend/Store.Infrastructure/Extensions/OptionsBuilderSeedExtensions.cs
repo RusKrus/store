@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Store.Domain.Enums;
 using Store.Domain.Models;
+using Store.Infrastructure.Auth;
 
 namespace Store.Infrastructure.Extensions;
 
@@ -147,12 +148,13 @@ public static class OptionsBuilderSeedExtensions
 
       if (!await context.Set<User>().AnyAsync(u => u.Role == UserRole.SuperAdmin, ct))
       {
+        var hasher = new PasswordHasher();
         await context.Set<User>().AddAsync(
           new User(
             "Root",
             "Admin",
             "belonoir@gmail.com",
-            "password",
+            hasher.Hash("password"),
             UserRole.SuperAdmin
           ) ,ct);
       }

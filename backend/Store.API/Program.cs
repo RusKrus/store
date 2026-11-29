@@ -13,6 +13,7 @@ using Store.Application.Requests.Handlers.Product;
 using Store.Infrastructure.Auth;
 using Store.Infrastructure.Persistence;
 using Store.Infrastructure;
+using Store.Infrastructure.ObjectStorage;
 using Store.Infrastructure.Services.BackgroundServices;
 
 
@@ -136,10 +137,13 @@ app.UseSwaggerUI();
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseMiddleware<ExceptionMiddleware>();
-app.UseCors(builder => builder
+app.UseCors(corsBuilder => corsBuilder
   .WithOrigins("http://localhost:4200")
   .AllowAnyMethod()
   .AllowAnyHeader());
+await app.Services
+  .GetRequiredService<BucketsInitializer>()
+  .EnsureBucketsAsync();
 
 await app.Services.MigrateDbAsync();
 

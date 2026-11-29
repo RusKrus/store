@@ -120,7 +120,7 @@ public static class DependencyInjection
         });
 
         services.AddSingleton<IFileStorage, RustFSS3>();
-
+        services.AddSingleton<BucketsInitializer>();
         return services;
     }
 }

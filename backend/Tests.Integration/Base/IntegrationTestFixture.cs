@@ -1,4 +1,6 @@
 using System.Data.Common;
+using DotNet.Testcontainers.Builders;
+using DotNet.Testcontainers.Containers;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Npgsql;
@@ -11,6 +13,10 @@ namespace Tests.Integration.Base;
 
 public class IntegrationTestFixture : IAsyncLifetime
 {
+    private const string RustFsAccessKey = "integration-test-access-key";
+    private const string RustFsSecretKey = "integration-test-secret-key";
+    private const ushort RustFsPort = 9000;
+
     private static readonly PostgreSqlContainer PsqlContainer = new PostgreSqlBuilder("postgres:latest")
         .WithDatabase("store")
         .WithUsername("postgres")
@@ -21,6 +27,19 @@ public class IntegrationTestFixture : IAsyncLifetime
         .WithPortBinding("8080", true)
         .WithUsername("store_user")
         .WithPassword("store_password")
+        .Build();
+
+    private static readonly IContainer RustFsContainer = new ContainerBuilder("docker.io/rustfs/rustfs:1.0.0")
+        .WithEnvironment("RUSTFS_ACCESS_KEY", RustFsAccessKey)
+        .WithEnvironment("RUSTFS_SECRET_KEY", RustFsSecretKey)
+        .WithEnvironment("RUSTFS_ADDRESS", $":{RustFsPort}")
+        .WithEnvironment("RUSTFS_VOLUMES", "/data")
+        .WithEnvironment("RUSTFS_CONSOLE_ENABLE", "false")
+        .WithPortBinding(RustFsPort, true)
+        .WithWaitStrategy(Wait
+            .ForUnixContainer()
+            .UntilHttpRequestIsSucceeded(request =>
+                request.ForPort(RustFsPort).ForPath("/health")))
         .Build();
 
     private Respawner _respawner = null!;
@@ -35,11 +54,21 @@ public class IntegrationTestFixture : IAsyncLifetime
     {
         await PsqlContainer.StartAsync();
         await RabbitMqContainer.StartAsync();
+        await RustFsContainer.StartAsync();
+
+        var rustFsContainerUrl = new UriBuilder(
+            "http",
+            RustFsContainer.Hostname,
+            RustFsContainer.GetMappedPublicPort()
+        ).Uri.ToString();
 
         Factory = new TestApplicationFactory(
             PsqlContainer.GetConnectionString(),
-            RabbitMqContainer.GetConnectionString()
-        );
+            RabbitMqContainer.GetConnectionString(),
+            rustFsContainerUrl,
+            RustFsAccessKey,
+            RustFsSecretKey);
+
         Client = Factory.CreateClient();
 
         await using (var scope = Factory.Services.CreateAsyncScope())
@@ -72,6 +101,7 @@ public class IntegrationTestFixture : IAsyncLifetime
         await Factory.DisposeAsync();
         await PsqlContainer.DisposeAsync();
         await RabbitMqContainer.DisposeAsync();
+        await RustFsContainer.DisposeAsync();
         await _dbConnection.DisposeAsync();
         Client.Dispose();
     }
