@@ -6,6 +6,7 @@ using Application.Handlers;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
+using Scalar.AspNetCore;
 using Store.API.AutoMapperTypeConverters;
 using Store.Api.Middlewares;
 using Store.Application.Interfaces;
@@ -132,8 +133,13 @@ var app = builder.Build();
 //     mapper.ConfigurationProvider.AssertConfigurationIsValid();
 // }
 app.MapControllers();
-app.UseSwagger();
-app.UseSwaggerUI();
+if (app.Environment.IsDevelopment())
+{
+  app.UseSwagger();
+  app.UseSwaggerUI();
+  app.MapScalarApiReference(options =>
+    options.WithOpenApiRoutePattern("/swagger/{documentName}/swagger.json"));
+}
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseMiddleware<ExceptionMiddleware>();
