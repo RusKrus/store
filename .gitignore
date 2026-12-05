@@ -2,8 +2,12 @@
 
 bin/
 obj/
+[Dd]ebug/
+[Rr]elease/
 out/
 publish/
+x64/
+x86/
 
 # Rider / VS / VS Code
 
@@ -53,7 +57,6 @@ packages/
 !.env.example
 
 # ASP.NET Core
-
 appsettings.Development.json
 appsettings.*.local.json
 

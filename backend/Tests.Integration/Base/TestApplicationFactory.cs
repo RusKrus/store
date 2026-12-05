@@ -8,7 +8,12 @@ using Tests.Integration.Fakes;
 
 namespace Tests.Integration.Base;
 
-public class TestApplicationFactory(string psqlConnectionString, string rabbitMqConnectionString) : WebApplicationFactory<Program>
+public class TestApplicationFactory(
+    string psqlConnectionString,
+    string rabbitMqConnectionString,
+    string rustFsContainerUrl,
+    string rustFsAccessKey,
+    string rustFsSecretKey) : WebApplicationFactory<Program>
 {
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
@@ -20,6 +25,9 @@ public class TestApplicationFactory(string psqlConnectionString, string rabbitMq
             {
                 ["ConnectionStrings:Postgres"] = psqlConnectionString,
                 ["connectionStrings:Rabbit"] = rabbitMqConnectionString,
+                ["ObjectStorage:Endpoint"] = rustFsContainerUrl,
+                ["ObjectStorage:AccessKey"] = rustFsAccessKey,
+                ["ObjectStorage:SecretKey"] = rustFsSecretKey,
             });
         });
 

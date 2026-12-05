@@ -6,12 +6,15 @@ using Application.Handlers;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
+using Scalar.AspNetCore;
+using Store.API.AutoMapperTypeConverters;
 using Store.Api.Middlewares;
 using Store.Application.Interfaces;
-using Store.AutoMapperTypeConverters;
+using Store.Application.Requests.Handlers.Product;
 using Store.Infrastructure.Auth;
 using Store.Infrastructure.Persistence;
 using Store.Infrastructure;
+using Store.Infrastructure.ObjectStorage;
 using Store.Infrastructure.Services.BackgroundServices;
 
 
@@ -37,6 +40,8 @@ builder.Services.AddAutoMapper(_ => { }, typeof(AutoMapperProfileConfiguration))
 
 builder.Services.AddPostgresRepositories();
 builder.Services.AddPostgres(builder.Configuration);
+
+builder.Services.AddObjectStorage(builder.Configuration);
 
 builder.Services.AddHasherService();
 builder.Services.AddJwtService();
@@ -128,15 +133,23 @@ var app = builder.Build();
 //     mapper.ConfigurationProvider.AssertConfigurationIsValid();
 // }
 app.MapControllers();
-app.UseSwagger();
-app.UseSwaggerUI();
+if (app.Environment.IsDevelopment())
+{
+  app.UseSwagger();
+  app.UseSwaggerUI();
+  app.MapScalarApiReference(options =>
+    options.WithOpenApiRoutePattern("/swagger/{documentName}/swagger.json"));
+}
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseMiddleware<ExceptionMiddleware>();
-app.UseCors(builder => builder
+app.UseCors(corsBuilder => corsBuilder
   .WithOrigins("http://localhost:4200")
   .AllowAnyMethod()
   .AllowAnyHeader());
+await app.Services
+  .GetRequiredService<BucketsInitializer>()
+  .EnsureBucketsAsync();
 
 await app.Services.MigrateDbAsync();
 

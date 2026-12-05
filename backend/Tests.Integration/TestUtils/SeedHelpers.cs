@@ -7,6 +7,13 @@ namespace Tests.Integration.TestUtils;
 
 public static class SeedHelpers
 {
+    public const string MockPngBase64 = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC";
+
+    public const string MockJpegBase64 =
+        "/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCAABAAEBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAACf/EABQQAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AVN//2Q==";
+
+    public const string MockGifBase64 = "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+
     public static async Task<User> AddUserAsync(StoreContext context, MockData.AddUserData data)
     {
         var hashedPassword = BCrypt.Net.BCrypt.HashPassword(data.Password);
@@ -32,16 +39,28 @@ public static class SeedHelpers
     public static async Task CreateProductAsync(StoreContext context, MockData.AddProductData productToAdd)
     {
         Product product;
-        if (productToAdd.Id is not null) product = new Product(
-            productToAdd.Name, 
-            productToAdd.Description, 
-            productToAdd.Price, 
-            productToAdd.Quantity, 
-            productToAdd.Category)
+        if (productToAdd.Id is not null)
         {
-            Id = productToAdd.Id.Value
-        };
-        else product = new Product(productToAdd.Name, productToAdd.Description, productToAdd.Price, productToAdd.Quantity, productToAdd.Category);
+            product = new Product(
+                name: productToAdd.Name,
+                description: productToAdd.Description,
+                price: productToAdd.Price,
+                quantity: productToAdd.Quantity,
+                category: productToAdd.Category,
+                specs: productToAdd.Specs)
+            {
+                Id = productToAdd.Id.Value
+            };
+        }
+        else {
+            product = new Product(
+                name: productToAdd.Name,
+                description: productToAdd.Description,
+                price: productToAdd.Price,
+                quantity: productToAdd.Quantity,
+                category: productToAdd.Category,
+                specs: productToAdd.Specs);
+        }
         
         await context.Products.AddAsync(product);
     }
@@ -50,6 +69,7 @@ public static class SeedHelpers
         StoreContext context,
         string name,
         string description,
+        ProductSpecGroup[] specs,
         decimal price,
         int quantity,
         ProductCategory category,
@@ -58,8 +78,20 @@ public static class SeedHelpers
 
         Product product;
 
-        if (id is not null) product = new Product(name, description, price, quantity, category) { Id = id.Value };
-        else product = new Product(name, description, price, quantity, category);
+        if (id is not null) product = new Product(
+            name,
+            description,
+            specs,
+            price,
+            quantity,
+            category) { Id = id.Value };
+        else product = new Product(
+            name,
+            description,
+            specs,
+            price,
+            quantity,
+            category);
         
         await context.Products.AddAsync(product);
     }
@@ -69,5 +101,10 @@ public static class SeedHelpers
         var cart = new Cart(userId);
         cart.AddProduct(productId, quantity);
         context.Carts.Add(cart);
+    }
+
+    public static void AddMediaToFs(byte[] media)
+    {
+
     }
 }

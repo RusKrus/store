@@ -1,8 +1,10 @@
+using System.Text.Json;
 using Store.Domain.Enums;
+using Store.Domain.Models;
 
 namespace Tests.Integration.Data;
 
-public sealed class MockData
+public static class MockData
 {
     public sealed class AddUserData(string firstName, string lastName, string email, string password, UserRole role)
     {
@@ -16,13 +18,21 @@ public sealed class MockData
         public string FullName => $"{FirstName} {LastName}";
     }
 
-    public sealed class AddProductData(string name, string description, decimal price, int quantity, ProductCategory category, int? id)
+    public sealed class AddProductData(
+        string name,
+        string description,
+        decimal price,
+        int quantity,
+        ProductCategory category,
+        ProductSpecGroup[]? specs,
+        int? id)
     {
-        public int? Id { get; set; } = id;
-        public string Name { get; set; } = name;
-        public string Description { get; set; } = description;
-        public decimal Price { get; set; } = price;
-        public int Quantity { get; set; } = quantity;
-        public ProductCategory Category { get; set; } = category;
+        public int? Id { get; private set; } = id;
+        public string Name { get; private set; } = name;
+        public string Description { get; private set; } = description;
+        public ProductSpecGroup[] Specs { get; private set; } = specs ?? [];
+        public decimal Price { get; private set; } = price;
+        public int Quantity { get; private set; } = quantity;
+        public ProductCategory Category { get; private set; } = category;
     }
 }
