@@ -17,9 +17,9 @@ public class AddProductImagesCommandHandler(
     private static readonly byte[] PngByteSequence = [ 137, 80, 78, 71, 13, 10, 26, 10 ];
     private static readonly byte[] JpgByteSequence = [ 255, 216, 255 ];
 
-    public async Task HandleAsync(AddProductImagesCommand command, CancellationToken cancellationToken)
+    public async Task<List<string>> HandleAsync(AddProductImagesCommand command, CancellationToken cancellationToken)
     {
-        var imagesList = new List<(Stream, string, string)>();
+        var imagesList = new List<(Stream, Guid guid, string, string)>();
         var requestedProduct = await productRepository.GetByIdAsync(command.ProductId, cancellationToken);
         if (requestedProduct is null) throw new NotFoundException($"Product with id {command.ProductId} does not exist");
 
@@ -27,7 +27,7 @@ public class AddProductImagesCommandHandler(
         {
             if (imageStreamData.Length > MaxImageBytes) throw new ValidationException($"Image #{index} is larger than 5MB");
             if (imageStreamData.Length < MinLenghtBytes) throw new ValidationException($"Image #{index} is too small");
-            var header = new byte[0];
+            var header = new byte[PngByteSequence.Length];
 
             var stream = imageStreamData.ImageStream;
             await stream.ReadExactlyAsync(header.AsMemory(), cancellationToken);
@@ -51,16 +51,18 @@ public class AddProductImagesCommandHandler(
                 throw new ValidationException($"Image #{index} should be either of .jpg or .png types");
             }
 
-            imagesList.Add((stream, $"product/{command.ProductId}/{Guid.NewGuid():N}/{extension}", contentType));
+            var guid = Guid.NewGuid();
+            imagesList.Add((stream, guid, $"{guid:N}.{extension}", contentType));
         }
         var addedProductImages = new List<ImageDescription>();
-        foreach(var (imageStream, imageKey, imageType) in imagesList)
+        foreach(var (imageStream, guid, imageKey, imageType) in imagesList)
         {
             await fileStorage.UploadAsync(command.BucketName, imageKey, imageStream, imageType, cancellationToken);
-            addedProductImages.Add(new ImageDescription(imageKey));
+            addedProductImages.Add(new ImageDescription(guid, imageKey));
         }
 
         requestedProduct.SetImagesKeys(addedProductImages);
         await unitOfWork.SaveChangesAsync(cancellationToken);
+        return addedProductImages.Select(pi => pi.ImageKey).ToList();
     }
 }

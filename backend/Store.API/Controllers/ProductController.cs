@@ -169,7 +169,8 @@ public class ProductController(
             }
 
             var command = new AddProductImagesCommand(uploadedFilesStreams, id, options.Value.ProductBucket);
-            await addProductImagesCommandHandler.HandleAsync(command, ct);
+            var imageKeysList = await addProductImagesCommandHandler.HandleAsync(command, ct);
+            return Ok(imageKeysList);
         }
         finally
         {
@@ -178,7 +179,6 @@ public class ProductController(
                 await imageStreamData.ImageStream.DisposeAsync();
             }
         }
-        return Ok();
     }
 
     [HttpGet("image/{imageKey}")]

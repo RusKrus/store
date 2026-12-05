@@ -7,8 +7,13 @@ namespace Tests.Integration.TestUtils;
 
 public static class SeedHelpers
 {
-    public static readonly byte[] MockImage = Convert.FromBase64String(
-        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC");
+    public const string MockPngBase64 = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC";
+
+    public const string MockJpegBase64 =
+        "/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCAABAAEBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAACf/EABQQAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AVN//2Q==";
+
+    public const string MockGifBase64 = "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+
     public static async Task<User> AddUserAsync(StoreContext context, MockData.AddUserData data)
     {
         var hashedPassword = BCrypt.Net.BCrypt.HashPassword(data.Password);
@@ -96,5 +101,10 @@ public static class SeedHelpers
         var cart = new Cart(userId);
         cart.AddProduct(productId, quantity);
         context.Carts.Add(cart);
+    }
+
+    public static void AddMediaToFs(byte[] media)
+    {
+
     }
 }

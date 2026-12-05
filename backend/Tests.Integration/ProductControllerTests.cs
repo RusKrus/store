@@ -288,10 +288,36 @@ public sealed class ProductControllerTests(IntegrationTestFixture fixture) : Int
         content.Count.Should().Be(existingCategories.Count);
     }
 
-    [Fact]
-    public async Task GetProductImage_AddsAndRetrievesImage()
+    [Theory]
+    [InlineData(SeedHelpers.MockPngBase64, HttpStatusCode.OK, true)]
+    [InlineData(SeedHelpers.MockJpegBase64, HttpStatusCode.OK, true)]
+    [InlineData(SeedHelpers.MockGifBase64, HttpStatusCode.BadRequest, false)]
+    public async Task GetProductImage_AllowsOnlyJpgAndPngAndReturnsAddedImage(string imageBase64, HttpStatusCode expectedStatusCode, bool expectedStringResponse)
     {
+        var client = Fixture.Factory.CreateClient();
+        await AuthAsAdmin(client);
 
+        var fileBytes = Convert.FromBase64String(imageBase64);
+        var fileContent = new ByteArrayContent(fileBytes);
+        var formData = new MultipartFormDataContent();
+        formData.Add(fileContent, "images", "image.png");
+        var response = await client.PutAsync($"api/Product/{_gamingMouse.Id}/images", formData);
+
+        response.StatusCode.Should().Be(expectedStatusCode);
+
+        if (expectedStringResponse)
+        {
+            var content = await ReadJsonAsync<List<string>>(response);
+            content.Should().NotBeNullOrEmpty();
+
+            // assert we get same image as we put
+            var imageResponse = await client.GetAsync($"api/Product/image/{content[0]}");
+            imageResponse.StatusCode.Should().Be(expectedStatusCode);
+            var responseType = imageResponse.Content.Headers.ContentType?.MediaType;
+            responseType.Should().BeOneOf("image/jpeg", "image/jpg", "image/png");
+            var bytesToDownload = await imageResponse.Content.ReadAsByteArrayAsync();
+            bytesToDownload.Should().BeEqualTo(fileBytes);
+        }
     }
 
     private bool ValidateProductResponse(ProductResponse gainedProduct, MockData.AddProductData initialItem)

@@ -22,12 +22,10 @@ public class ProductRepository(StoreContext context) : BaseRepository<Product>(c
         string? searchString,
         CancellationToken cancellationToken = default)
     {
-        IQueryable<Product> query = DbSet;
+        IQueryable<Product> query = DbSet.Include(p => p.Images);
         if (searchString != null)
         {
-            query = query
-                .Include(p => p.Images)
-                .Where(p => p.Name.ToLower().Contains(searchString.ToLower()));
+            query = query.Where(p => p.Name.ToLower().Contains(searchString.ToLower()));
         }
         return await query.PaginateAsync(options, cancellationToken);
     }

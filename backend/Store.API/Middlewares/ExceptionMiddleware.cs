@@ -28,7 +28,9 @@ public class ExceptionMiddleware(RequestDelegate next, ILogger<ExceptionMiddlewa
   {
     context.Response.StatusCode = 500;
     context.Response.ContentType = "application/json";
-    var response = env.IsDevelopment() ? new ErrorResponse(exception.Message, exception.StackTrace) : new ErrorResponse("Internal server error");
+    var response = env.IsDevelopment()
+      ? new ErrorResponse(exception.Message, exception.StackTrace?.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+      : new ErrorResponse("Internal server error");
     await context.Response.WriteAsync(JsonSerializer.Serialize(response));
   }
 

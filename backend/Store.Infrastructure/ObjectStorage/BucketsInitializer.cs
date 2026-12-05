@@ -5,6 +5,11 @@ using Microsoft.Extensions.Options;
 
 namespace Store.Infrastructure.ObjectStorage;
 
+/// <summary>
+///     Creates initial buckets in FS on server start if buckets not created yet
+/// </summary>
+/// <param name="client"></param>
+/// <param name="options"></param>
 public class BucketsInitializer(IAmazonS3 client, IOptions<ObjectStorageOptions> options)
 {
     public async Task EnsureBucketsAsync(CancellationToken ct = default)

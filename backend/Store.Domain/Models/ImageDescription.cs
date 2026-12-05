@@ -4,9 +4,9 @@ public class ImageDescription
 {
     private ImageDescription() {}
 
-    public ImageDescription(string imageKey)
+    public ImageDescription(Guid guid, string imageKey)
     {
-        Guid = new Guid();
+        Guid = Guid.NewGuid();
         ImageKey = imageKey;
     }
 
