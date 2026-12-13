@@ -1,3 +1,6 @@
 export const environment = {
-  apiUrl: 'http://localhost:5299/api'
+  baseUrl: 'http://localhost:5299',
+  get apiUrl() {  
+    return `${this.baseUrl}/api` 
+  },
 };

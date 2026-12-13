@@ -12,7 +12,12 @@
     "experimentalDecorators": true,
     "importHelpers": true,
     "target": "ES2022",
-    "module": "preserve"
+    "module": "preserve",
+    "paths": {
+      "@common/*": ["./src/app/common/*"],
+      "@app/*": ["./src/app/*"],
+      "@root/*": ["./src/*"]
+    }
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,
@@ -27,5 +32,5 @@
     {
       "path": "./tsconfig.spec.json"
     }
-  ]
+  ],
 }

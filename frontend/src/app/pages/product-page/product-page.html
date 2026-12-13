@@ -1,1 +1,12 @@
-<section></section>
+<section>
+  <div class="flex gap-8 justify-between">
+    @if(product(); as currentProduct) {
+      @if (currentProduct.images[0]; as firstProductImage) {
+        <img [ngSrc]="firstProductImage.imageUrl| serverImage" [alt]="currentProduct.name">
+      }
+
+    } @else {
+
+    }
+  </div>
+</section>
