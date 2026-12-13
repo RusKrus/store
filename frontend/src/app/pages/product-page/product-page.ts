@@ -3,13 +3,14 @@ import { ProductPageApi } from "./product-page-api";
 import { ActivatedRoute } from "@angular/router";
 import { toSignal } from "@angular/core/rxjs-interop";
 import { map } from "rxjs";
-import { NgOptimizedImage } from "@angular/common";
-import { ServerImagePipe } from "@common/pipes/server-image-pipe";
+import { CurrencyPipe, NgOptimizedImage } from "@angular/common";
+import { ServerImagePipe } from "@app/pages/product-page/pipes/server-image-pipe";
+import { MatChip } from "@angular/material/chips";
 
 @Component({
   selector: 'product-page',
   templateUrl: './product-page.html',
-  imports: [NgOptimizedImage, ServerImagePipe]
+  imports: [NgOptimizedImage, ServerImagePipe, CurrencyPipe, MatChip]
 })
 export class ProductPage {
   productApi = inject(ProductPageApi)

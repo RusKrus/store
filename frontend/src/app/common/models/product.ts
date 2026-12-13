@@ -12,6 +12,5 @@ export type Product = {
 
 export type ProductImage = {
   id: number
-  imageUrl: string
-  description: string
+  imageKey: string
 }

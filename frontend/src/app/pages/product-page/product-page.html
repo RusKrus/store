@@ -1,12 +1,39 @@
 <section>
   <div class="flex gap-8 justify-between">
-    @if(product(); as currentProduct) {
-      @if (currentProduct.images[0]; as firstProductImage) {
-        <img [ngSrc]="firstProductImage.imageUrl| serverImage" [alt]="currentProduct.name">
+    <div class="p-4 flex mat-corner-md bg-on-surface-variant/10 flex-1 justify-center">
+      @if(product(); as currentProduct) {
+        @if (currentProduct.images[0]; as firstProductImage) {
+          <img 
+            [ngSrc]="firstProductImage.imageKey | productServerImage" 
+            [alt]="currentProduct.name"
+            width="400"
+            height="400"
+            class="w-full max-w-100"
+          >
+        }
       }
+    </div>
 
-    } @else {
-
+    @if (product(); as currentProduct) {
+      <div class="flex-1 flex flex-col justify-between">
+  
+        <div>
+          <h2 class="mat-font-headline-lg mb-4">
+            {{ currentProduct.name }}
+          </h2>
+          <p>
+            {{ currentProduct.description }}
+          </p>
+        </div>
+        
+        <div>
+          <div class="flex w-full justify-between items-center">
+            <h2 class="mat-font-headline-lg">{{ currentProduct.price | currency:'USD' }}</h2>
+            <mat-chip highlighted>In stock: {{ currentProduct.quantity }}</mat-chip>
+          </div>
+        </div>
+      </div>
     }
+
   </div>
 </section>
