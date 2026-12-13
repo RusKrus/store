@@ -54,7 +54,9 @@ public class AddProductImagesCommandHandler(
             var guid = Guid.NewGuid();
             imagesList.Add((stream, guid, $"{guid:N}.{extension}", contentType));
         }
+
         var addedProductImages = new List<ImageDescription>();
+        
         foreach(var (imageStream, guid, imageKey, imageType) in imagesList)
         {
             await fileStorage.UploadAsync(command.BucketName, imageKey, imageStream, imageType, cancellationToken);

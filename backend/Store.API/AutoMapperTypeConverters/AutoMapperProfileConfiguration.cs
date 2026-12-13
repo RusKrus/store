@@ -31,9 +31,8 @@ public class AutoMapperProfileConfiguration : Profile
       .ForCtorParam("Images", opt => opt.MapFrom(product =>
         product.Images
           .Select(imageDescription => new ImageResponse(
-            imageDescription.Id,
-            $"api/product/{imageDescription.Id}/image",
-            imageDescription.Description))))
+            imageDescription.Guid,
+            imageDescription.ImageKey))))
       .ForCtorParam("Specs", opt => opt.MapFrom(product =>
         JsonSerializer.Deserialize<ProductSpecGroup[]>(product.Specs)));
     CreateMap<UpdateProductCommand, UpdateProductRequest>();
