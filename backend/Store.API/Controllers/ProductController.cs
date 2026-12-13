@@ -106,6 +106,7 @@ public class ProductController(
     /// </summary>
     /// <param name="newProductData"></param>
     /// <param name="id"></param>
+    /// <param name="ct"></param>  
     /// <returns></returns>
     [HttpPut("{id:int}")]
     [Authorize]
@@ -141,7 +142,7 @@ public class ProductController(
     }
 
     /// <summary>
-    ///
+    ///     Upload product's images
     /// </summary>
     /// <param name="id"></param>
     /// <param name="images"></param>
@@ -181,6 +182,13 @@ public class ProductController(
         }
     }
 
+    /// <summary>
+    ///     Get product image by key
+    /// </summary>
+    /// <param name="imageKey"></param>
+    /// <param name="options"></param>
+    /// <param name="ct"></param>
+    /// <returns></returns>
     [HttpGet("image/{imageKey}")]
     [ResponseCache(NoStore = true)]
     public async Task<ActionResult> GetProductImage(
