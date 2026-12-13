@@ -28,13 +28,27 @@ public class ExceptionMiddleware(RequestDelegate next, ILogger<ExceptionMiddlewa
   {
     context.Response.StatusCode = 500;
     context.Response.ContentType = "application/json";
-    var response = env.IsDevelopment()
-      ? new ErrorResponse(exception.Message, exception.StackTrace?.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
-      : new ErrorResponse("Internal server error");
-    await context.Response.WriteAsync(JsonSerializer.Serialize(response));
+
+    string response;
+
+    if (env.IsDevelopment())
+    {
+      var messageLines = exception.Message
+        .Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+      var stackTraceLines = exception.StackTrace
+        ?.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+    
+      response = JsonSerializer.Serialize(new ErrorResponseWithSeveralMessages(messageLines, stackTraceLines));
+    }
+    else
+    {
+      response = JsonSerializer.Serialize(new ErrorResponse("Internal server error"));
+    }
+
+    await context.Response.WriteAsync(response);
   }
 
-private async Task HandleAppException(HttpContext context, AppException ex)
+  private async Task HandleAppException(HttpContext context, AppException ex)
   {
     context.Response.StatusCode = ex.StatusCode;
     context.Response.ContentType = "application/json";
